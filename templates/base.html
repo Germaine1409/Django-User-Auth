@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Daymark{% endblock %} · Daymark</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">d</span> daymark</a>
+    <nav>{% if user.is_authenticated %}<a href="{% url 'checkin-list' %}">My check-ins</a><a class="nav-button" href="{% url 'checkin-create' %}">+ New check-in</a><form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link-button">Log out</button></form>{% else %}<a href="{% url 'login' %}">Log in</a><a class="nav-button" href="{% url 'signup' %}">Create account</a>{% endif %}</nav>
+  </header>
+  <main>{% if messages %}<div class="messages">{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+  <footer>Daymark · A personal space for noticing how you feel.</footer>
+</body>
+</html>
